@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ person.full_name }} — Biography</title>
+  <style>
+    /* ── Base ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 16px;
+      line-height: 1.75;
+      color: #2c2c2a;
+      background: #faf9f7;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+    a { color: #185fa5; }
+
+    /* ── Header card ──────────────────────────────────────────── */
+    .bio-header {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      border-bottom: 2px solid #d3d1c7;
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .bio-portrait {
+      width: 140px;
+      min-width: 140px;
+      height: 175px;
+      object-fit: cover;
+      border: 1px solid #b4b2a9;
+      border-radius: 4px;
+      background: #e8e6df;
+    }
+    .bio-portrait-placeholder {
+      width: 140px;
+      min-width: 140px;
+      height: 175px;
+      background: #d3d1c7;
+      border: 1px solid #b4b2a9;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888780;
+      font-size: 0.8rem;
+      font-family: sans-serif;
+      text-align: center;
+    }
+    .bio-header-text { flex: 1; }
+    .bio-full-name {
+      font-size: 1.75rem;
+      font-weight: bold;
+      line-height: 1.2;
+      color: #2c2c2a;
+      margin-bottom: 0.2rem;
+    }
+    .bio-life-span {
+      font-size: 1rem;
+      color: #5f5e5a;
+      font-family: sans-serif;
+      margin-bottom: 0.75rem;
+    }
+    .bio-summary {
+      font-size: 0.95rem;
+      color: #444441;
+      font-style: italic;
+    }
+
+    /* ── Sections ─────────────────────────────────────────────── */
+    .bio-section {
+      margin-bottom: 2rem;
+    }
+    .bio-section h2 {
+      font-family: sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #5f5e5a;
+      border-bottom: 1px solid #d3d1c7;
+      padding-bottom: 0.3rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ── Family table ─────────────────────────────────────────── */
+    .family-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .family-table th {
+      text-align: left;
+      font-family: sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #888780;
+      padding: 0.3rem 0.5rem 0.3rem 0;
+      border-bottom: 1px solid #d3d1c7;
+    }
+    .family-table td {
+      padding: 0.4rem 0.5rem 0.4rem 0;
+      border-bottom: 1px solid #eeecea;
+      vertical-align: top;
+    }
+    .family-table tr:last-child td { border-bottom: none; }
+
+    /* ── Timeline ─────────────────────────────────────────────── */
+    .timeline { list-style: none; }
+    .timeline li {
+      display: flex;
+      gap: 1rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #eeecea;
+      font-size: 0.95rem;
+    }
+    .timeline li:last-child { border-bottom: none; }
+    .tl-label {
+      min-width: 140px;
+      font-family: sans-serif;
+      font-size: 0.85rem;
+      color: #5f5e5a;
+    }
+    .tl-date {
+      display: block;
+      font-weight: 600;
+      color: #2c2c2a;
+    }
+    .tl-event-label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #888780;
+    }
+    .tl-detail { flex: 1; color: #2c2c2a; }
+    .tl-place {
+      display: block;
+      font-size: 0.85rem;
+      color: #5f5e5a;
+      margin-top: 0.1rem;
+    }
+
+    /* ── Notes ────────────────────────────────────────────────── */
+    .bio-note {
+      background: #f5f4f0;
+      border-left: 3px solid #b4b2a9;
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+      white-space: pre-wrap;
+    }
+
+    /* ── Photo gallery ────────────────────────────────────────── */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+    .photo-item { text-align: center; }
+    .photo-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border: 1px solid #b4b2a9;
+      border-radius: 2px;
+    }
+    .photo-caption {
+      font-size: 0.8rem;
+      color: #5f5e5a;
+      font-family: sans-serif;
+      margin-top: 0.3rem;
+    }
+
+    /* ── Footer ───────────────────────────────────────────────── */
+    .bio-footer {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid #d3d1c7;
+      font-family: sans-serif;
+      font-size: 0.8rem;
+      color: #888780;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ──────────────────────────────────────────────────────────────── -->
+<header class="bio-header">
+  {% if has_images and images[0].local_path %}
+    <img class="bio-portrait"
+         src="{{ images[0].local_path | string | replace('\\', '/') }}"
+         alt="Portrait of {{ person.full_name }}">
+  {% else %}
+    <div class="bio-portrait-placeholder">No portrait<br>available</div>
+  {% endif %}
+
+  <div class="bio-header-text">
+    <h1 class="bio-full-name">{{ person.full_name }}</h1>
+    {% if person.life_span() %}
+      <p class="bio-life-span">{{ person.life_span() }}</p>
+    {% endif %}
+    <p class="bio-summary">{{ summary }}</p>
+  </div>
+</header>
+
+<!-- ── Parents ─────────────────────────────────────────────────────────────── -->
+{% if father or mother %}
+<section class="bio-section">
+  <h2>Parents</h2>
+  <table class="family-table">
+    <thead>
+      <tr><th>Relation</th><th>Name</th><th>Born</th><th>Died</th></tr>
+    </thead>
+    <tbody>
+      {% if father %}
+      <tr>
+        <td>Father</td>
+        <td>{{ father.full_name }}</td>
+        <td>{{ father.birth.date_str if father.birth else '' }}</td>
+        <td>{{ father.death.date_str if father.death else '' }}</td>
+      </tr>
+      {% endif %}
+      {% if mother %}
+      <tr>
+        <td>Mother</td>
+        <td>{{ mother.full_name }}</td>
+        <td>{{ mother.birth.date_str if mother.birth else '' }}</td>
+        <td>{{ mother.death.date_str if mother.death else '' }}</td>
+      </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+<!-- ── Marriages & children ────────────────────────────────────────────────── -->
+{% if marriages %}
+<section class="bio-section">
+  <h2>{% if marriages | length == 1 %}Marriage{% else %}Marriages{% endif %}</h2>
+  {% for m in marriages %}
+    <table class="family-table" style="margin-bottom:1rem">
+      <tbody>
+        {% if m.spouse %}
+        <tr>
+          <td style="min-width:110px;font-family:sans-serif;font-size:.85rem;color:#5f5e5a">Spouse</td>
+          <td><strong>{{ m.spouse.full_name }}</strong>
+            {% if m.spouse.life_span() %}
+              <span style="color:#888780;font-size:.85rem">({{ m.spouse.life_span() }})</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endif %}
+        {% if m.event %}
+          {% if m.event.date_str %}
+          <tr>
+            <td style="font-family:sans-serif;font-size:.85rem;color:#5f5e5a">Married</td>
+            <td>{{ m.event.date_str }}</td>
+          </tr>
+          {% endif %}
+          {% if m.event.place %}
+          <tr>
+            <td style="font-family:sans-serif;font-size:.85rem;color:#5f5e5a">Location</td>
+            <td>{{ m.event.place }}</td>
+          </tr>
+          {% endif %}
+        {% endif %}
+      </tbody>
+    </table>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if children %}
+<section class="bio-section">
+  <h2>Children</h2>
+  <table class="family-table">
+    <thead>
+      <tr><th>Name</th><th>Born</th><th>Died</th></tr>
+    </thead>
+    <tbody>
+      {% for child in children %}
+      <tr>
+        <td>{{ child.full_name }}</td>
+        <td>{{ child.birth.date_str if child.birth else '' }}</td>
+        <td>{{ child.death.date_str if child.death else '' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+<!-- ── Life events timeline ─────────────────────────────────────────────────── -->
+{% if timeline %}
+<section class="bio-section">
+  <h2>Life events</h2>
+  <ul class="timeline">
+    {% for event in timeline %}
+    <li>
+      <div class="tl-label">
+        {% if event.date_str %}
+          <span class="tl-date">{{ event.date_str }}</span>
+        {% endif %}
+        <span class="tl-event-label">{{ event.label }}</span>
+      </div>
+      <div class="tl-detail">
+        {% if event.notes %}{{ event.notes }}{% endif %}
+        {% if event.place %}
+          <span class="tl-place">{{ event.place }}</span>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<!-- ── Notes ───────────────────────────────────────────────────────────────── -->
+{% if notes %}
+<section class="bio-section">
+  <h2>Notes &amp; sources</h2>
+  {% for note in notes %}
+    <div class="bio-note">{{ note }}</div>
+  {% endfor %}
+</section>
+{% endif %}
+
+<!-- ── Photo gallery ───────────────────────────────────────────────────────── -->
+{% if has_images and images | length > 1 %}
+<section class="bio-section">
+  <h2>Photos</h2>
+  <div class="photo-grid">
+    {% for img in images %}
+    <div class="photo-item">
+      <img src="{{ img.local_path | string | replace('\\', '/') }}"
+           alt="{{ img.caption or person.full_name }}">
+      {% if img.caption or img.date_str %}
+        <p class="photo-caption">
+          {% if img.caption %}{{ img.caption }}{% endif %}
+          {% if img.date_str %}<br>{{ img.date_str }}{% endif %}
+        </p>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- ── Footer ──────────────────────────────────────────────────────────────── -->
+<footer class="bio-footer">
+  Generated by Genealogy Biography App &middot;
+  Source: {{ person.source }} &middot;
+  ID: {{ person.source_id }}
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>John William Smith — Biography</title>
+  <style>
+    /* ── Base ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 16px;
+      line-height: 1.75;
+      color: #2c2c2a;
+      background: #faf9f7;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+    a { color: #185fa5; }
+
+    /* ── Header card ──────────────────────────────────────────── */
+    .bio-header {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      border-bottom: 2px solid #d3d1c7;
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .bio-portrait {
+      width: 140px;
+      min-width: 140px;
+      height: 175px;
+      object-fit: cover;
+      border: 1px solid #b4b2a9;
+      border-radius: 4px;
+      background: #e8e6df;
+    }
+    .bio-portrait-placeholder {
+      width: 140px;
+      min-width: 140px;
+      height: 175px;
+      background: #d3d1c7;
+      border: 1px solid #b4b2a9;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888780;
+      font-size: 0.8rem;
+      font-family: sans-serif;
+      text-align: center;
+    }
+    .bio-header-text { flex: 1; }
+    .bio-full-name {
+      font-size: 1.75rem;
+      font-weight: bold;
+      line-height: 1.2;
+      color: #2c2c2a;
+      margin-bottom: 0.2rem;
+    }
+    .bio-life-span {
+      font-size: 1rem;
+      color: #5f5e5a;
+      font-family: sans-serif;
+      margin-bottom: 0.75rem;
+    }
+    .bio-summary {
+      font-size: 0.95rem;
+      color: #444441;
+      font-style: italic;
+    }
+
+    /* ── Sections ─────────────────────────────────────────────── */
+    .bio-section {
+      margin-bottom: 2rem;
+    }
+    .bio-section h2 {
+      font-family: sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #5f5e5a;
+      border-bottom: 1px solid #d3d1c7;
+      padding-bottom: 0.3rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ── Family table ─────────────────────────────────────────── */
+    .family-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .family-table th {
+      text-align: left;
+      font-family: sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #888780;
+      padding: 0.3rem 0.5rem 0.3rem 0;
+      border-bottom: 1px solid #d3d1c7;
+    }
+    .family-table td {
+      padding: 0.4rem 0.5rem 0.4rem 0;
+      border-bottom: 1px solid #eeecea;
+      vertical-align: top;
+    }
+    .family-table tr:last-child td { border-bottom: none; }
+
+    /* ── Timeline ─────────────────────────────────────────────── */
+    .timeline { list-style: none; }
+    .timeline li {
+      display: flex;
+      gap: 1rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #eeecea;
+      font-size: 0.95rem;
+    }
+    .timeline li:last-child { border-bottom: none; }
+    .tl-label {
+      min-width: 140px;
+      font-family: sans-serif;
+      font-size: 0.85rem;
+      color: #5f5e5a;
+    }
+    .tl-date {
+      display: block;
+      font-weight: 600;
+      color: #2c2c2a;
+    }
+    .tl-event-label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #888780;
+    }
+    .tl-detail { flex: 1; color: #2c2c2a; }
+    .tl-place {
+      display: block;
+      font-size: 0.85rem;
+      color: #5f5e5a;
+      margin-top: 0.1rem;
+    }
+
+    /* ── Notes ────────────────────────────────────────────────── */
+    .bio-note {
+      background: #f5f4f0;
+      border-left: 3px solid #b4b2a9;
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+      white-space: pre-wrap;
+    }
+
+    /* ── Photo gallery ────────────────────────────────────────── */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+    .photo-item { text-align: center; }
+    .photo-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border: 1px solid #b4b2a9;
+      border-radius: 2px;
+    }
+    .photo-caption {
+      font-size: 0.8rem;
+      color: #5f5e5a;
+      font-family: sans-serif;
+      margin-top: 0.3rem;
+    }
+
+    /* ── Footer ───────────────────────────────────────────────── */
+    .bio-footer {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid #d3d1c7;
+      font-family: sans-serif;
+      font-size: 0.8rem;
+      color: #888780;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ──────────────────────────────────────────────────────────────── -->
+<header class="bio-header">
+  
+    <div class="bio-portrait-placeholder">No portrait<br>available</div>
+  
+
+  <div class="bio-header-text">
+    <h1 class="bio-full-name">John William Smith</h1>
+    
+      <p class="bio-life-span">1890–1954</p>
+    
+    <p class="bio-summary">John William Smith was born on 15 June 1890 in Springfield, Sangamon County, Illinois, USA, the child of James Henry Smith and Clara Hutchins, and died on 3 March 1954 in Chicago, Cook County, Illinois, USA.</p>
+  </div>
+</header>
+
+<!-- ── Parents ─────────────────────────────────────────────────────────────── -->
+
+<section class="bio-section">
+  <h2>Parents</h2>
+  <table class="family-table">
+    <thead>
+      <tr><th>Relation</th><th>Name</th><th>Born</th><th>Died</th></tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td>Father</td>
+        <td>James Henry Smith</td>
+        <td>4 FEB 1860</td>
+        <td>1932</td>
+      </tr>
+      
+      
+      <tr>
+        <td>Mother</td>
+        <td>Clara Hutchins</td>
+        <td>1865</td>
+        <td>1940</td>
+      </tr>
+      
+    </tbody>
+  </table>
+</section>
+
+
+<!-- ── Marriages & children ────────────────────────────────────────────────── -->
+
+
+
+<section class="bio-section">
+  <h2>Children</h2>
+  <table class="family-table">
+    <thead>
+      <tr><th>Name</th><th>Born</th><th>Died</th></tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td>Robert James Smith</td>
+        <td>12 APR 1915</td>
+        <td>1988</td>
+      </tr>
+      
+      <tr>
+        <td>Dorothy Mae Smith</td>
+        <td>8 NOV 1917</td>
+        <td></td>
+      </tr>
+      
+      <tr>
+        <td>Thomas Edward Smith</td>
+        <td>2 JAN 1920</td>
+        <td></td>
+      </tr>
+      
+    </tbody>
+  </table>
+</section>
+
+
+<!-- ── Life events timeline ─────────────────────────────────────────────────── -->
+
+<section class="bio-section">
+  <h2>Life events</h2>
+  <ul class="timeline">
+    
+    <li>
+      <div class="tl-label">
+        
+          <span class="tl-date">15 JUN 1890</span>
+        
+        <span class="tl-event-label">Birth</span>
+      </div>
+      <div class="tl-detail">
+        
+        
+          <span class="tl-place">Springfield, Sangamon County, Illinois, USA</span>
+        
+      </div>
+    </li>
+    
+    <li>
+      <div class="tl-label">
+        
+          <span class="tl-date">ABT 1910</span>
+        
+        <span class="tl-event-label">Residence</span>
+      </div>
+      <div class="tl-detail">
+        
+        
+          <span class="tl-place">Springfield, Illinois, USA</span>
+        
+      </div>
+    </li>
+    
+    <li>
+      <div class="tl-label">
+        
+          <span class="tl-date">1915</span>
+        
+        <span class="tl-event-label">Occupation</span>
+      </div>
+      <div class="tl-detail">
+        Railroad engineer, employed by Illinois Central Railroad
+        
+          <span class="tl-place">Springfield, Illinois, USA</span>
+        
+      </div>
+    </li>
+    
+    <li>
+      <div class="tl-label">
+        
+          <span class="tl-date">1920</span>
+        
+        <span class="tl-event-label">Emigration</span>
+      </div>
+      <div class="tl-detail">
+        Relocated family to Chicago for work
+        
+          <span class="tl-place">Springfield, Illinois, USA</span>
+        
+      </div>
+    </li>
+    
+    <li>
+      <div class="tl-label">
+        
+          <span class="tl-date">3 MAR 1954</span>
+        
+        <span class="tl-event-label">Death</span>
+      </div>
+      <div class="tl-detail">
+        
+        
+          <span class="tl-place">Chicago, Cook County, Illinois, USA</span>
+        
+      </div>
+    </li>
+    
+    <li>
+      <div class="tl-label">
+        
+          <span class="tl-date">6 MAR 1954</span>
+        
+        <span class="tl-event-label">Burial</span>
+      </div>
+      <div class="tl-detail">
+        
+        
+          <span class="tl-place">Oak Hill Cemetery, Chicago, Illinois, USA</span>
+        
+      </div>
+    </li>
+    
+  </ul>
+</section>
+
+
+<!-- ── Notes ───────────────────────────────────────────────────────────────── -->
+
+<section class="bio-section">
+  <h2>Notes &amp; sources</h2>
+  
+    <div class="bio-note">John Smith was known for his work on the Illinois Central line and his dedication to his family. He served briefly in WWI and returned to railroading afterward.</div>
+  
+</section>
+
+
+<!-- ── Photo gallery ───────────────────────────────────────────────────────── -->
+
+
+<!-- ── Footer ──────────────────────────────────────────────────────────────── -->
+<footer class="bio-footer">
+  Generated by Genealogy Biography App &middot;
+  Source: gedcom &middot;
+  ID: I001
+</footer>
+
+</body>
+</html>
